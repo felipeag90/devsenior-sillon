@@ -17,11 +17,9 @@ public class CrearServicioRequest {
     @NotNull(message = "El salón es obligatorio")
     private Long salonId;
 
-    private Long estilistaId;
-
     @NotNull(message = "El precio es obligatorio")
-    @DecimalMin(value = "0.00", message = "El precio no puede ser negativo")
-    private Double precio;
+    @Min(value = 1, message = "El precio debe ser mayor que cero")
+    private Integer precio;
 
     @NotNull(message = "La duración es obligatoria")
     @Min(value = 15, message = "La duración mínima es 15 minutos")
@@ -52,10 +50,8 @@ public class CrearServicioRequest {
         this.salonId = salonId;
     }
 
-    public Long getEstilistaId() { return estilistaId; }
-    public void setEstilistaId(Long estilistaId) { this.estilistaId = estilistaId; }
-    public Double getPrecio() { return precio; }
-    public void setPrecio(Double precio) { this.precio = precio; }
+    public Integer getPrecio() { return precio; }
+    public void setPrecio(Integer precio) { this.precio = precio; }
     public Integer getDuracionMinutos() { return duracionMinutos; }
     public void setDuracionMinutos(Integer duracionMinutos) { this.duracionMinutos = duracionMinutos; }
 }

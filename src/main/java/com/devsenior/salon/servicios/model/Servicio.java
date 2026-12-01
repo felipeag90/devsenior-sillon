@@ -24,30 +24,38 @@ public class Servicio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 80)
     private String nombre;
+
+    @Column(length = 300)
     private String descripcion;
 
     @Column(nullable = false)
-    private Double precio;
+    private Integer duracionMinutos;
 
     @Column(nullable = false)
-    private Integer duracionMinutos = 60;
+    private Integer precio;
+
+    @Column(nullable = false)
+    private Boolean activo = true;
 
     @ManyToOne
     @JoinColumn(name = "salon_id", nullable = false)
     private Salon salon;
 
-    @ManyToOne
-    @JoinColumn(name = "estilista_id")
-    private Usuario estilista;
+    // getters y setters
 
-    @ManyToMany
-    @JoinTable(
-        name = "servicio_cliente",
-        joinColumns = @JoinColumn(name = "servicio_id"),
-        inverseJoinColumns = @JoinColumn(name = "cliente_id")
-    )
-    private List<Usuario> clientes = new ArrayList<>();
+
+    public Servicio(Long id, String nombre, String descripcion, Integer duracionMinutos, Integer precio, Boolean activo, Salon salon) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.duracionMinutos = duracionMinutos;
+        this.precio = precio;
+        this.activo = activo;
+        this.salon = salon;
+    }
 
     public Long getId() {
         return id;
@@ -73,26 +81,39 @@ public class Servicio {
         this.descripcion = descripcion;
     }
 
-    public Double getPrecio() { return precio; }
-    public void setPrecio(Double precio) { this.precio = precio; }
-    public Integer getDuracionMinutos() { return duracionMinutos; }
-    public void setDuracionMinutos(Integer duracionMinutos) { this.duracionMinutos = duracionMinutos; }
-    public Salon getSalon() { return salon; }
-    public void setSalon(Salon salon) { this.salon = salon; }
-
-    public Usuario getEstilista() {
-        return estilista;
+    public Integer getDuracionMinutos() {
+        return duracionMinutos;
     }
 
-    public void setEstilista(Usuario estilista) {
-        this.estilista = estilista;
+    public void setDuracionMinutos(Integer duracionMinutos) {
+        this.duracionMinutos = duracionMinutos;
     }
 
-    public List<Usuario> getClientes() {
-        return clientes;
+    public Integer getPrecio() {
+        return precio;
     }
 
-    public void setClientes(List<Usuario> clientes) {
-        this.clientes = clientes;
+    public void setPrecio(Integer precio) {
+        this.precio = precio;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public Salon getSalon() {
+        return salon;
+    }
+
+    public void setSalon(Salon salon) {
+        this.salon = salon;
+    }
+
+    public Servicio() {
     }
 }
+

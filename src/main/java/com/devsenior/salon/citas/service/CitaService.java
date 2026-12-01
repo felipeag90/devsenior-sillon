@@ -139,16 +139,11 @@ public class CitaService {
                         "Servicio no encontrado");
             }
 
-            if (servicio.getEstilista() != null
-                    && !servicio.getEstilista()
-                    .getId()
-                    .equals(estilista.getId())) {
-
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
                         "El servicio está asignado a otro profesional");
             }
-        }
+
         int duration = servicios.stream()
                 .mapToInt(s -> s.getDuracionMinutos())
                 .sum();

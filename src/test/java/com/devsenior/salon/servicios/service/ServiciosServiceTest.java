@@ -92,8 +92,7 @@ class ServiciosServiceTest {
         request.setNombre("Corte de cabello");
         request.setDescripcion("Corte personalizado");
         request.setSalonId(1L);
-        request.setEstilistaId(estilistaId);
-        request.setPrecio(25.0);
+        request.setPrecio(2500);
         request.setDuracionMinutos(duration);
         return request;
     }

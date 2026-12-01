@@ -86,7 +86,7 @@ class CitaServiceTest {
         servicio.setId(4L);
         servicio.setSalon(salon);
         servicio.setDuracionMinutos(45);
-        servicio.setPrecio(35.50);
+        servicio.setPrecio(3550);
 
         when(salonRepository.findById(1L)).thenReturn(Optional.of(salon));
         when(clienteRepository.findBySalonIdAndTelefono(
@@ -148,17 +148,8 @@ class CitaServiceTest {
         assertEquals("La cita debe estar dentro del horario 09:00-17:00", exception.getReason());
     }
 
-    @Test
-    void crearRechazaServicioAsignadoAOtroProfesional() {
-        Usuario otroProfesional = new Usuario();
-        otroProfesional.setId(99L);
-        servicio.setEstilista(otroProfesional);
 
-        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> citaService.crearEnLinea(requestAt(LocalTime.of(10, 0))));
 
-        assertEquals("El servicio está asignado a otro profesional", exception.getReason());
-    }
 
     @Test
     void crearRechazaUnHorarioOcupadoDelBarbero() {

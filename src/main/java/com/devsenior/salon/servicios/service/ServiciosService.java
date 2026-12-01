@@ -36,8 +36,12 @@ public class ServiciosService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "La duración del servicio debe estar entre 15 y 480 minutos");
         }
-        if (request.getPrecio() == null || !Double.isFinite(request.getPrecio()) || request.getPrecio() < 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El precio del servicio no es válido");
+        if (request.getPrecio() == null
+                || request.getPrecio() <= 0) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "El precio del servicio no es válido");
         }
         var salon = salonRepository.findById(request.getSalonId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado"));
@@ -49,37 +53,20 @@ public class ServiciosService {
         servicio.setDuracionMinutos(request.getDuracionMinutos());
         servicio.setSalon(salon);
 
-        if (request.getEstilistaId() != null) {
-            var estilista = usuarioRepository.findById(request.getEstilistaId())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estilista no encontrado"));
-            if (estilista.getSalon() == null || !salon.getId().equals(estilista.getSalon().getId())) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Estilista no encontrado");
-            }
-            if (estilista.getRol() != RolUsuario.ESTILISTA) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                        "El usuario seleccionado no es estilista");
-            }
-            servicio.setEstilista(estilista);
-        }
 
         return ServicoMapper.toResponse(servicioRepository.save(servicio));
     }
 
     public ServicioResponse crearServicio(CrearServicioRequest request, UsuarioAutenticado actor) {
         if (actor.rol() != RolUsuario.ADMINISTRADOR
-                && actor.rol() != RolUsuario.DUENO
-                && actor.rol() != RolUsuario.ESTILISTA) {
+                && actor.rol() != RolUsuario.DUENO) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puedes crear servicios");
         }
         if (actor.rol() != RolUsuario.ADMINISTRADOR
                 && (actor.salonId() == null || !actor.salonId().equals(request.getSalonId()))) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado");
         }
-        if (actor.rol() == RolUsuario.ESTILISTA
-                && (request.getEstilistaId() == null || !actor.id().equals(request.getEstilistaId()))) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
-                    "Un estilista solo puede asignarse servicios a sí mismo");
-        }
+
         return crearServicio(request);
     }
 

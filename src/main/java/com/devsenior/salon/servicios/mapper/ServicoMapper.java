@@ -10,7 +10,6 @@ public class ServicoMapper {
         response.setId(servicio.getId());
         response.setNombre(servicio.getNombre());
         response.setDescripcion(servicio.getDescripcion());
-        response.setEstilistaId(servicio.getEstilista() != null ? servicio.getEstilista().getId() : null);
         response.setPrecio(servicio.getPrecio());
         response.setDuracion(String.valueOf(servicio.getDuracionMinutos()));
         return response;
