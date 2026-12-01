@@ -12,6 +12,8 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import java.text.Normalizer;
 import java.util.Locale;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 
 
@@ -28,9 +30,12 @@ public class Salon {
 
     @Column(nullable = false, unique = true, length = 120)
     private String slug;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TipoPlan plan = TipoPlan.GRATIS;
 
     @Column(name = "creditos_ia", nullable = false)
-    private Integer creditosIa = 0;
+    private Integer creditosIa = 10;
 
     @Column(name = "intervalo_agenda_minutos", nullable = false)
     private Integer intervaloAgendaMinutos = 30;
@@ -55,7 +60,7 @@ public class Salon {
     public void setHoraApertura(LocalTime horaApertura) { this.horaApertura = horaApertura; }
     public LocalTime getHoraCierre() { return horaCierre; }
     public void setHoraCierre(LocalTime horaCierre) { this.horaCierre = horaCierre; }
-
+    public TipoPlan getPlan() {return plan;} public void setPlan(TipoPlan plan) {this.plan = plan;}
     @PrePersist
     @PreUpdate
     private void validarHorario() {

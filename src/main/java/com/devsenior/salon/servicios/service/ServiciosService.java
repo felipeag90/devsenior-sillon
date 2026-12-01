@@ -67,7 +67,7 @@ public class ServiciosService {
 
     public ServicioResponse crearServicio(CrearServicioRequest request, UsuarioAutenticado actor) {
         if (actor.rol() != RolUsuario.ADMINISTRADOR
-                && actor.rol() != RolUsuario.DUEÑO
+                && actor.rol() != RolUsuario.DUENO
                 && actor.rol() != RolUsuario.ESTILISTA) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puedes crear servicios");
         }

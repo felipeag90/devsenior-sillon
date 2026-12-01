@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.devsenior.salon.auth.dto.LoginRequest;
-import com.devsenior.salon.auth.dto.RegistroSalonRequest;
+import com.devsenior.salon.auth.dto.RegistroRequest;
 import com.devsenior.salon.auth.dto.TokenResponse;
 import com.devsenior.salon.auth.service.AuthService;
 
@@ -25,8 +25,8 @@ public class AuthController {
     }
 
     @PostMapping("/registro")
-    public ResponseEntity<TokenResponse> registrar(
-            @Valid @RequestBody RegistroRequest request) {
+    public ResponseEntity<?> registrar(
+            @RequestBody RegistroRequest request) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(authService.registrar(request));
@@ -34,6 +34,6 @@ public class AuthController {
 
     @PostMapping("/login")
     public TokenResponse login(@Valid @RequestBody LoginRequest request) {
-        return authService.iniciarSesion(request);
+        return authService.login(request);
     }
 }

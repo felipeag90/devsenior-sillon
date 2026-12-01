@@ -65,19 +65,11 @@ public class SalonService {
                     HttpStatus.CONFLICT,
                     "El usuario ya tiene un salón asociado");
         }
+        LocalTime apertura = LocalTime.of(8, 0);
 
-        LocalTime apertura = request.getHoraApertura() == null
-                ? LocalTime.of(8, 0)
-                : convertirHora(request.getHoraApertura());
+        LocalTime cierre = LocalTime.of(19, 0);
 
-        LocalTime cierre = request.getHoraCierre() == null
-                ? LocalTime.of(19, 0)
-                : convertirHora(request.getHoraCierre());
-
-        Integer intervalo = request.getIntervaloAgendaMinutos() == null
-                ? 30
-                : request.getIntervaloAgendaMinutos();
-
+        Integer intervalo = 30;
         Salon salon = new Salon();
 
         salon.setNombre(request.getNombreSalon().trim());

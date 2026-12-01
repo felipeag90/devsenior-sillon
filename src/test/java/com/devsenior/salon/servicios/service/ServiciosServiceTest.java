@@ -71,7 +71,7 @@ class ServiciosServiceTest {
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
                 () -> serviciosService.crearServicio(request(2L, 30),
-                        new UsuarioAutenticado(3L, "owner@example.com", RolUsuario.DUEÑO, 1L)));
+                        new UsuarioAutenticado(3L, "owner@example.com", RolUsuario.DUENO, 1L)));
 
         assertEquals(org.springframework.http.HttpStatus.NOT_FOUND, exception.getStatusCode());
         verify(servicioRepository, never()).save(any(Servicio.class));
@@ -81,7 +81,7 @@ class ServiciosServiceTest {
     void rechazaDuracionesFueraDelRango() {
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
                 () -> serviciosService.crearServicio(request(null, 481),
-                        new UsuarioAutenticado(3L, "owner@example.com", RolUsuario.DUEÑO, 1L)));
+                        new UsuarioAutenticado(3L, "owner@example.com", RolUsuario.DUENO, 1L)));
 
         assertEquals("La duración del servicio debe estar entre 15 y 480 minutos", exception.getReason());
         verify(salonRepository, never()).findById(1L);

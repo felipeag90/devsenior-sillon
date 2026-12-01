@@ -33,14 +33,14 @@ public class UsuarioService {
     }
 
     public UsuarioResponse crear(CrearUsuarioRequest request, UsuarioAutenticado actor) {
-        if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUEÑO) {
+        if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUENO) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueño puede administrar usuarios");
         }
         if (request.getRol() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El rol es obligatorio");
         }
         if (request.getRol() == RolUsuario.ADMINISTRADOR
-                || request.getRol() == RolUsuario.DUEÑO && actor.rol() != RolUsuario.ADMINISTRADOR) {
+                || request.getRol() == RolUsuario.DUENO && actor.rol() != RolUsuario.ADMINISTRADOR) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puedes crear ese rol");
         }
         if (usuarioRepository.existsByEmailIgnoreCase(request.getEmail())) {
@@ -116,7 +116,7 @@ public class UsuarioService {
     }
 
     private void validarAdministradorODueño(UsuarioAutenticado actor) {
-        if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUEÑO) {
+        if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUENO) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueño puede administrar usuarios");
         }
     }

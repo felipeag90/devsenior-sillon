@@ -65,7 +65,7 @@ public class CitaService {
 
     @Transactional
     public Cita crearDesdeSalon(CrearCitaRequest request, UsuarioAutenticado actor) {
-        boolean personalDelSalon = actor.rol() == RolUsuario.DUEÑO
+        boolean personalDelSalon = actor.rol() == RolUsuario.DUENO
                 || actor.rol() == RolUsuario.ESTILISTA
                 || actor.rol() == RolUsuario.BARBERO;
         if (!personalDelSalon && actor.rol() != RolUsuario.ADMINISTRADOR) {

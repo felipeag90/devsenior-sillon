@@ -15,6 +15,8 @@ import org.springframework.web.server.ResponseStatusException;
 import com.devsenior.salon.auth.dto.LoginRequest;
 import com.devsenior.salon.auth.dto.RegistroRequest;
 import com.devsenior.salon.auth.dto.TokenResponse;
+import com.devsenior.salon.salon.model.Salon;
+import com.devsenior.salon.salon.repository.SalonRepository;
 import com.devsenior.salon.security.JwtService;
 import com.devsenior.salon.usuarios.model.RolUsuario;
 import com.devsenior.salon.usuarios.model.Usuario;
@@ -24,6 +26,7 @@ import com.devsenior.salon.usuarios.repository.UsuarioRepository;
 public class AuthService {
 
     private final UsuarioRepository usuarioRepository;
+    private final SalonRepository salonRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
@@ -31,6 +34,7 @@ public class AuthService {
 
     public AuthService(
             UsuarioRepository usuarioRepository,
+            SalonRepository salonRepository,
             PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager,
             JwtService jwtService,
@@ -38,6 +42,7 @@ public class AuthService {
             String adminEmail) {
 
         this.usuarioRepository = usuarioRepository;
+        this.salonRepository = salonRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
@@ -58,54 +63,93 @@ public class AuthService {
         if (usuarioRepository.existsByEmailIgnoreCase(email)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "El correo ya está registrado");
+                    "Ya existe un usuario registrado con ese correo");
         }
 
+        Salon salon = new Salon();
+
+        salon.setNombre(request.getNombreSalon());
+        salon.setSlug(
+                generarSlugUnico(
+                        request.getNombreSalon()));
+
+        salon = salonRepository.save(salon);
+
         Usuario usuario = new Usuario();
+
+        usuario.setNombre(request.getNombreDueño());
+        usuario.setApellido(request.getApellidoDueño());
         usuario.setEmail(email);
         usuario.setPassword(
-                passwordEncoder.encode(request.getPassword().trim()));
-        usuario.setRol(RolUsuario.DUEÑO);
+                passwordEncoder.encode(
+                        request.getPassword()));
+
+        usuario.setRol(RolUsuario.DUENO);
+        usuario.setSalon(salon);
 
         usuario = usuarioRepository.save(usuario);
 
         return new TokenResponse(
                 jwtService.issue(usuario),
                 "Bearer",
-                null);
+                salon.getSlug());
     }
 
-    public TokenResponse iniciarSesion(LoginRequest request) {
-
-        String email = normalizarEmail(request.getEmail());
+    public TokenResponse login(LoginRequest request) {
 
         try {
+
+            String email = normalizarEmail(
+                    request.getEmail());
+
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             email,
                             request.getPassword()));
-        } catch (AuthenticationException exception) {
+
+            Usuario usuario = usuarioRepository
+                    .findByEmailIgnoreCase(email)
+                    .orElseThrow(() ->
+                            new ResponseStatusException(
+                                    HttpStatus.UNAUTHORIZED,
+                                    "Credenciales inválidas"));
+
+            String salonSlug = usuario.getSalon() != null
+                    ? usuario.getSalon().getSlug()
+                    : null;
+
+            return new TokenResponse(
+                    jwtService.issue(usuario),
+                    "Bearer",
+                    salonSlug);
+
+        } catch (AuthenticationException ex) {
+
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Credenciales inválidas");
         }
-
-        Usuario usuario = usuarioRepository
-                .findByEmailIgnoreCase(email)
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.UNAUTHORIZED,
-                                "Credenciales inválidas"));
-
-        return new TokenResponse(
-                jwtService.issue(usuario),
-                "Bearer",
-                usuario.getSalon() == null
-                        ? null
-                        : usuario.getSalon().getSlug());
     }
 
     private String normalizarEmail(String email) {
-        return email.trim().toLowerCase(Locale.ROOT);
+
+        return email == null
+                ? ""
+                : email.trim()
+                .toLowerCase(Locale.ROOT);
+    }
+
+    private String generarSlugUnico(String nombreSalon) {
+
+        String base = Salon.generarSlugBase(nombreSalon);
+
+        String slug = base;
+        int contador = 2;
+
+        while (salonRepository.existsBySlug(slug)) {
+            slug = base + "-" + contador++;
+        }
+
+        return slug;
     }
 }

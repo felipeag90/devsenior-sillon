@@ -4,12 +4,30 @@ import java.time.LocalTime;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class RegistroSalonRequest {
-
     @NotBlank
     private String nombreSalon;
+
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    @Size(min = 8)
+    private String password;
+
+    @NotBlank
+    private String telefono;
+
+    @NotBlank
+    private String ciudad;
+
+    @NotBlank
+    private String direccion;
 
     @NotBlank
     @JsonProperty("nombreDueño")
@@ -19,55 +37,69 @@ public class RegistroSalonRequest {
     @JsonProperty("apellidoDueño")
     private String apellidoDueño;
 
-    private String horaApertura;
-    private String horaCierre;
-    private Integer intervaloAgendaMinutos;
 
-    public String getNombreSalon() {
-        return nombreSalon;
-    }
+        public String getNombreSalon() {
+            return nombreSalon;
+        }
 
-    public void setNombreSalon(String nombreSalon) {
-        this.nombreSalon = nombreSalon;
-    }
+        public void setNombreSalon(String nombreSalon) {
+            this.nombreSalon = nombreSalon;
+        }
 
-    public String getNombreDueño() {
-        return nombreDueño;
-    }
+        public String getNombreDueño() {
+            return nombreDueño;
+        }
 
-    public void setNombreDueño(String nombreDueño) {
-        this.nombreDueño = nombreDueño;
-    }
+        public void setNombreDueño(String nombreDueño) {
+            this.nombreDueño = nombreDueño;
+        }
 
-    public String getApellidoDueño() {
-        return apellidoDueño;
-    }
+        public String getApellidoDueño() {
+            return apellidoDueño;
+        }
 
-    public void setApellidoDueño(String apellidoDueño) {
-        this.apellidoDueño = apellidoDueño;
-    }
+        public void setApellidoDueño(String apellidoDueño) {
+            this.apellidoDueño = apellidoDueño;
+        }
 
-    public String getHoraApertura() {
-        return horaApertura;
-    }
+        public String getEmail() {
+            return email;
+        }
 
-    public void setHoraApertura(String horaApertura) {
-        this.horaApertura = horaApertura;
-    }
+        public void setEmail(String email) {
+            this.email = email;
+        }
 
-    public String getHoraCierre() {
-        return horaCierre;
-    }
+        public String getPassword() {
+            return password;
+        }
 
-    public void setHoraCierre(String horaCierre) {
-        this.horaCierre = horaCierre;
-    }
+        public void setPassword(String password) {
+            this.password = password;
+        }
 
-    public Integer getIntervaloAgendaMinutos() {
-        return intervaloAgendaMinutos;
-    }
+        public String getTelefono() {
+            return telefono;
+        }
 
-    public void setIntervaloAgendaMinutos(Integer intervaloAgendaMinutos) {
-        this.intervaloAgendaMinutos = intervaloAgendaMinutos;
-    }
+        public void setTelefono(String telefono) {
+            this.telefono = telefono;
+        }
+
+        public String getCiudad() {
+            return ciudad;
+        }
+
+        public void setCiudad(String ciudad) {
+            this.ciudad = ciudad;
+        }
+
+        public String getDireccion() {
+            return direccion;
+        }
+
+        public void setDireccion(String direccion) {
+            this.direccion = direccion;
+        }
 }
+

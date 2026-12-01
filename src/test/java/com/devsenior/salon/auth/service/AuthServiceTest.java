@@ -59,7 +59,7 @@ class AuthServiceTest {
 
     @Test
     void registraSalonYDueñoYDefaultsEnUnaOperacion() {
-        var response = authService.registrarSalon(registration());
+        var response = authService.registrar(request);
         var salonCaptor = forClass(Salon.class);
         var userCaptor = forClass(Usuario.class);
         verify(salonRepository).save(salonCaptor.capture());
@@ -72,7 +72,7 @@ class AuthServiceTest {
         assertEquals(LocalTime.of(8, 0), salon.getHoraApertura());
         assertEquals(LocalTime.of(19, 0), salon.getHoraCierre());
         assertEquals(30, salon.getIntervaloAgendaMinutos());
-        assertEquals(RolUsuario.DUEÑO, owner.getRol());
+        assertEquals(RolUsuario.DUENO, owner.getRol());
         assertEquals("felipe.owner@example.com", owner.getEmail());
         assertEquals("bcrypt-hash", owner.getPassword());
         assertEquals("peluqueria-el-nino", response.salonSlug());
@@ -84,7 +84,7 @@ class AuthServiceTest {
         when(salonRepository.existsBySlug("peluqueria-el-nino")).thenReturn(true);
         when(salonRepository.existsBySlug("peluqueria-el-nino-2")).thenReturn(false);
 
-        var response = authService.registrarSalon(registration());
+        var response = authService.registrar(registration());
 
         assertEquals("peluqueria-el-nino-2", response.salonSlug());
     }
@@ -95,7 +95,7 @@ class AuthServiceTest {
         request.setEmail("FELIPE@DEVSENIOR.COM");
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> authService.registrarSalon(request));
+                () -> authService.registrar(request));
 
         assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
         verify(salonRepository, never()).save(any(Salon.class));

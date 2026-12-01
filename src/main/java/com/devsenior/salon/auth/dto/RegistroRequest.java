@@ -4,8 +4,16 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-
 public class RegistroRequest {
+
+    @NotBlank
+    private String nombreSalon;
+
+    @NotBlank
+    private String nombreDueño;
+
+    @NotBlank
+    private String apellidoDueño;
 
     @NotBlank
     @Email
@@ -15,8 +23,29 @@ public class RegistroRequest {
     @Size(min = 8)
     private String password;
 
-    // getters y setters
+    public String getNombreSalon() {
+        return nombreSalon;
+    }
 
+    public void setNombreSalon(String nombreSalon) {
+        this.nombreSalon = nombreSalon;
+    }
+
+    public String getNombreDueño() {
+        return nombreDueño;
+    }
+
+    public void setNombreDueño(String nombreDueño) {
+        this.nombreDueño = nombreDueño;
+    }
+
+    public String getApellidoDueño() {
+        return apellidoDueño;
+    }
+
+    public void setApellidoDueño(String apellidoDueño) {
+        this.apellidoDueño = apellidoDueño;
+    }
 
     public String getEmail() {
         return email;

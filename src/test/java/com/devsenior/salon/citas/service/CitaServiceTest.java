@@ -116,7 +116,7 @@ class CitaServiceTest {
     @Test
     void crearDesdeSalonConfirmaLaCitaYRegistraSuOrigen() {
         Cita cita = citaService.crearDesdeSalon(requestAt(LocalTime.of(10, 0)),
-                new UsuarioAutenticado(8L, "owner@example.com", RolUsuario.DUEÑO, 1L));
+                new UsuarioAutenticado(8L, "owner@example.com", RolUsuario.DUENO, 1L));
 
         assertEquals(EstadoCita.CONFIRMADA, cita.getEstado());
         assertEquals(OrigenCita.SALON, cita.getOrigen());
