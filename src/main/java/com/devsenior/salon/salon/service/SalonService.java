@@ -81,8 +81,8 @@ public class SalonService {
 
         salon = salonRepository.save(salon);
 
-        usuario.setNombre(request.getNombreDueño().trim());
-        usuario.setApellido(request.getApellidoDueño().trim());
+        usuario.setNombre(request.getNombreDueno().trim());
+        usuario.setApellido(request.getApellidoDueno().trim());
         usuario.setSalon(salon);
 
         usuarioRepository.save(usuario);

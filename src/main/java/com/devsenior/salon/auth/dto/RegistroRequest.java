@@ -10,10 +10,10 @@ public class RegistroRequest {
     private String nombreSalon;
 
     @NotBlank
-    private String nombreDueño;
+    private String nombreDueno;
 
     @NotBlank
-    private String apellidoDueño;
+    private String apellidoDueno;
 
     @NotBlank
     @Email
@@ -31,20 +31,20 @@ public class RegistroRequest {
         this.nombreSalon = nombreSalon;
     }
 
-    public String getNombreDueño() {
-        return nombreDueño;
+    public String getNombreDueno() {
+        return nombreDueno;
     }
 
-    public void setNombreDueño(String nombreDueño) {
-        this.nombreDueño = nombreDueño;
+    public void setNombreDueno(String nombreDueno) {
+        this.nombreDueno = nombreDueno;
     }
 
-    public String getApellidoDueño() {
-        return apellidoDueño;
+    public String getApellidoDueno() {
+        return apellidoDueno;
     }
 
-    public void setApellidoDueño(String apellidoDueño) {
-        this.apellidoDueño = apellidoDueño;
+    public void setApellidoDueno(String apellidoDueno) {
+        this.apellidoDueno = apellidoDueno;
     }
 
     public String getEmail() {

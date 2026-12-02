@@ -30,12 +30,12 @@ public class RegistroSalonRequest {
     private String direccion;
 
     @NotBlank
-    @JsonProperty("nombreDueño")
-    private String nombreDueño;
+    @JsonProperty("nombreDueno")
+    private String nombreDueno;
 
     @NotBlank
-    @JsonProperty("apellidoDueño")
-    private String apellidoDueño;
+    @JsonProperty("apellidoDueno")
+    private String apellidoDueno;
 
 
         public String getNombreSalon() {
@@ -46,20 +46,20 @@ public class RegistroSalonRequest {
             this.nombreSalon = nombreSalon;
         }
 
-        public String getNombreDueño() {
-            return nombreDueño;
+        public String getNombreDueno() {
+            return nombreDueno;
         }
 
-        public void setNombreDueño(String nombreDueño) {
-            this.nombreDueño = nombreDueño;
+        public void setNombreDueno(String nombreDueno) {
+            this.nombreDueno = nombreDueno;
         }
 
-        public String getApellidoDueño() {
-            return apellidoDueño;
+        public String getApellidoDueno() {
+            return apellidoDueno;
         }
 
-        public void setApellidoDueño(String apellidoDueño) {
-            this.apellidoDueño = apellidoDueño;
+        public void setApellidoDueno(String apellidoDueno) {
+            this.apellidoDueno = apellidoDueno;
         }
 
         public String getEmail() {

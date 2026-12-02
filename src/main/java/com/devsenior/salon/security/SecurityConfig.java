@@ -16,6 +16,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthFilter jwtAuthFilter) throws Exception {
         return http
@@ -23,11 +24,25 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers("/auth/registro", "/auth/login", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/citas").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/Servicios").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/salones").hasRole("ADMINISTRADOR")
+
+                        .requestMatchers(
+                                "/auth/registro",
+                                "/auth/login",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**")
+                        .permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/api/servicios")
+                        .hasAnyRole("DUENO", "ADMINISTRADOR")
+
+                        .requestMatchers(HttpMethod.GET, "/api/servicios")
+                        .authenticated()
+
+                        .requestMatchers(HttpMethod.GET, "/salones")
+                        .hasRole("ADMINISTRADOR")
+
                         .anyRequest().authenticated())
+
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }

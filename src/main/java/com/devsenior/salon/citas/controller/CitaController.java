@@ -4,12 +4,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 import com.devsenior.salon.citas.dto.ActualizarEstadoCitaRequest;
@@ -70,5 +65,15 @@ public class CitaController {
                 cita.getOrigen()
         );
 
+    }
+
+    @GetMapping
+    public List<CitaResponse> listar(
+            @AuthenticationPrincipal UsuarioAutenticado actor) {
+
+        return citaService.listar(actor)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 }

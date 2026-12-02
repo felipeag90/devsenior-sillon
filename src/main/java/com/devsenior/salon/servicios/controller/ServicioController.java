@@ -4,9 +4,11 @@ package com.devsenior.salon.servicios.controller;
 import com.devsenior.salon.servicios.dto.ServicioResponse;
 import com.devsenior.salon.servicios.dto.CrearServicioRequest;
 import com.devsenior.salon.servicios.service.ServiciosService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+
+@SecurityRequirement(name = "bearerAuth")
+@Tag(name = "Servicios", description = "Controlador para gestionar servicios")
 @RestController
 @RequestMapping("/api/servicios")
 public class ServicioController {

@@ -1,3 +1,3 @@
 UPDATE usuarios
-SET rol = 'DUEÑO'
+SET rol = 'DUENO'
 WHERE rol = 'DUENO';

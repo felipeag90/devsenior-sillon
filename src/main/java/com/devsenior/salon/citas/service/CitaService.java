@@ -139,10 +139,13 @@ public class CitaService {
                         "Servicio no encontrado");
             }
 
+            if (!estilista.getServicios().contains(servicio)) {
+
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST,
-                        "El servicio está asignado a otro profesional");
+                        "El servicio no está asignado al estilista");
             }
+        }
 
         int duration = servicios.stream()
                 .mapToInt(s -> s.getDuracionMinutos())
@@ -221,6 +224,7 @@ public class CitaService {
         if (actor.rol() != RolUsuario.ESTILISTA || actor.salonId() == null) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el estilista asignado puede actualizar la cita");
         }
+
         Cita cita = citaRepository.findByIdAndSalonIdAndEstilistaId(citaId, actor.salonId(), actor.id())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cita no encontrada"));
         if (request.getEstado() != EstadoCita.COMPLETADA && request.getEstado() != EstadoCita.NO_ASISTIO) {
@@ -283,9 +287,30 @@ public class CitaService {
         return (telefono.startsWith("+") ? "+" : "") + digitos;
     }
 
-    private boolean sameShop(Long salonId, Long ownerId) {
-        return salonId.equals(ownerId);
+    public List<Cita> listar(UsuarioAutenticado actor) {
+        System.out.println("ACTOR = " + actor);
+
+
+        if (actor.rol() == RolUsuario.DUENO) {
+
+            return citaRepository.findBySalonId(
+                    actor.salonId());
+        }
+
+        if (actor.rol() == RolUsuario.ESTILISTA) {
+
+            return citaRepository.findBySalonIdAndEstilistaId(
+                    actor.salonId(),
+                    actor.id());
+        }
+
+        throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "No autorizado");
     }
+
+    private boolean sameShop(Long salonId1, Long salonId2) {
+        return salonId1 != null && salonId1.equals(salonId2);
+    }
+
 }
-
-

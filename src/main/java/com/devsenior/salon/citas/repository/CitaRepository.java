@@ -26,10 +26,17 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
                              @Param("horaFin") LocalTime horaFin,
                              @Param("estados") List<EstadoCita> estados);
 
-    List<Cita> findBySalonIdAndClienteId(Long salonId, Long clienteId);
+    List<Cita> findBySalonId(Long salonId);
+
+    List<Cita> findBySalonIdAndEstilistaId(
+            Long salonId,
+            Long estilistaId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Cita> findByIdAndSalonIdAndEstilistaId(
             Long id,
             Long salonId,
             Long estilistaId);
 }
+
+

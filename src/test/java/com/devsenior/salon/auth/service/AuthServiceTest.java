@@ -90,7 +90,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void correoGlobalmenteReservadoParaAdminNoPuedeRegistrarseComoDueño() {
+    void correoGlobalmenteReservadoParaAdminNoPuedeRegistrarseComoDueno() {
         RegistroSalonRequest request = registration();
         request.setEmail("FELIPE@DEVSENIOR.COM");
 

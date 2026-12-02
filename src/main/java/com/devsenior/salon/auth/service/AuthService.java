@@ -77,8 +77,8 @@ public class AuthService {
 
         Usuario usuario = new Usuario();
 
-        usuario.setNombre(request.getNombreDueño());
-        usuario.setApellido(request.getApellidoDueño());
+        usuario.setNombre(request.getNombreDueno());
+        usuario.setApellido(request.getApellidoDueno());
         usuario.setEmail(email);
         usuario.setPassword(
                 passwordEncoder.encode(
@@ -101,6 +101,16 @@ public class AuthService {
 
             String email = normalizarEmail(
                     request.getEmail());
+
+            Usuario usuarioDebug = usuarioRepository
+                    .findByEmailIgnoreCase(email)
+                    .orElseThrow();
+
+            System.out.println(
+                    "PASSWORD MATCH = " +
+                            passwordEncoder.matches(
+                                    request.getPassword(),
+                                    usuarioDebug.getPassword()));
 
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(

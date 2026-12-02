@@ -37,7 +37,7 @@ public class UsuarioService {
 
     public UsuarioResponse crear(CrearUsuarioRequest request, UsuarioAutenticado actor) {
         if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUENO) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueño puede administrar usuarios");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueno puede administrar usuarios");
         }
         if (request.getRol() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El rol es obligatorio");
@@ -101,14 +101,14 @@ public class UsuarioService {
     }
 
     public UsuarioResponse actualizar(Long id, ActualizarUsuarioRequest request, UsuarioAutenticado actor) {
-        validarAdministradorODueño(actor);
+        validarAdministradorODueno(actor);
         Usuario usuario = buscarUsuario(id, actor);
         usuario.setNombre(request.getNombre());
         return UsuarioMapper.toResponse(usuarioRepository.save(usuario));
     }
 
     public void eliminar(Long id, UsuarioAutenticado actor) {
-        validarAdministradorODueño(actor);
+        validarAdministradorODueno(actor);
         Usuario usuario = buscarUsuario(id, actor);
         usuarioRepository.delete(usuario);
     }
@@ -128,9 +128,9 @@ public class UsuarioService {
         return actor.salonId();
     }
 
-    private void validarAdministradorODueño(UsuarioAutenticado actor) {
+    private void validarAdministradorODueno(UsuarioAutenticado actor) {
         if (actor.rol() != RolUsuario.ADMINISTRADOR && actor.rol() != RolUsuario.DUENO) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueño puede administrar usuarios");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el dueno puede administrar usuarios");
         }
     }
 }

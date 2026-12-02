@@ -14,9 +14,6 @@ public class CrearServicioRequest {
     @NotBlank(message = "La descripción del servicio es obligatoria")
     private String descripcion;
 
-    @NotNull(message = "El salón es obligatorio")
-    private Long salonId;
-
     @NotNull(message = "El precio es obligatorio")
     @Min(value = 1, message = "El precio debe ser mayor que cero")
     private Integer precio;
@@ -42,13 +39,6 @@ public class CrearServicioRequest {
         this.descripcion = descripcion;
     }
 
-    public Long getSalonId() {
-        return salonId;
-    }
-
-    public void setSalonId(Long salonId) {
-        this.salonId = salonId;
-    }
 
     public Integer getPrecio() { return precio; }
     public void setPrecio(Integer precio) { this.precio = precio; }
