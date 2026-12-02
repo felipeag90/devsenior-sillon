@@ -55,7 +55,6 @@ class ServiciosServiceTest {
         var response = serviciosService.crearServicio(request(2L, 30),
                 new UsuarioAutenticado(2L, "stylist@example.com", RolUsuario.ESTILISTA, 1L));
 
-        assertEquals(2L, response.getEstilistaId());
         assertEquals("Corte de cabello", response.getNombre());
     }
 

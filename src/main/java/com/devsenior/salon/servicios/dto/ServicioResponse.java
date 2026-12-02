@@ -3,33 +3,51 @@ package com.devsenior.salon.servicios.dto;
 
 public class ServicioResponse {
 
-    private Long id;
-    private String nombre;
-    private String descripcion;
-    private Long estilistaId;
-    private String numerodeServiciosPrestados;
-    private double precio;
-    private String duracion;
-    private String fechaCreacion;
-    private String ClienteId;
-    private String nombreCliente;
-    private String Horario;
+        private Long id;
+        private String nombre;
+        private String descripcion;
+        private Integer precio;
+        private Integer duracionMinutos;
+        private Boolean activo;
+
+        // getters y setters
 
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
+    public ServicioResponse(Long id, String nombre, String descripcion, Integer precio, Integer duracionMinutos, Boolean activo) {
         this.id = id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
         this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.duracionMinutos = duracionMinutos;
+        this.activo = activo;
+    }
+
+    public ServicioResponse() {
+
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public Integer getDuracionMinutos() {
+        return duracionMinutos;
+    }
+
+    public void setDuracionMinutos(Integer duracionMinutos) {
+        this.duracionMinutos = duracionMinutos;
+    }
+
+    public Integer getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Integer precio) {
+        this.precio = precio;
     }
 
     public String getDescripcion() {
@@ -40,67 +58,20 @@ public class ServicioResponse {
         this.descripcion = descripcion;
     }
 
-    public Long getEstilistaId() {
-        return estilistaId;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setEstilistaId(Long estilistaId) {
-        this.estilistaId = estilistaId;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
-    public String getNumerodeServiciosPrestados() {
-        return numerodeServiciosPrestados;
+    public Long getId() {
+        return id;
     }
 
-    public void setNumerodeServiciosPrestados(String numerodeServiciosPrestados) {
-        this.numerodeServiciosPrestados = numerodeServiciosPrestados;
-    }
-
-    public double getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
-    }
-
-    public String getDuracion() {
-        return duracion;
-    }
-
-    public void setDuracion(String duracion) {
-        this.duracion = duracion;
-    }
-
-    public String getFechaCreacion() {
-        return fechaCreacion;
-    }
-
-    public void setFechaCreacion(String fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
-    }
-
-    public String getClienteId() {
-        return ClienteId;
-    }
-
-    public void setClienteId(String clienteId) {
-        ClienteId = clienteId;
-    }
-
-    public String getNombreCliente() {
-        return nombreCliente;
-    }
-
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
-    }
-
-    public String getHorario() {
-        return Horario;
-    }
-
-    public void setHorario(String horario) {
-        Horario = horario;
+    public void setId(Long id) {
+        this.id = id;
     }
 }
+

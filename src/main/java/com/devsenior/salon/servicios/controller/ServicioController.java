@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/Servicios")
+@RequestMapping("/api/servicios")
 public class ServicioController {
 
     private final ServiciosService serviciosService;

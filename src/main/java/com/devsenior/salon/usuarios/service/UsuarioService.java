@@ -2,6 +2,7 @@ package com.devsenior.salon.usuarios.service;
 
 import java.util.List;
 
+import com.devsenior.salon.servicios.repository.ServicioRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -24,12 +25,14 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final SalonRepository salonRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ServicioRepository servicioRepository;
 
     public UsuarioService(UsuarioRepository usuarioRepository, SalonRepository salonRepository,
-                          PasswordEncoder passwordEncoder) {
+                          PasswordEncoder passwordEncoder, ServicioRepository servicioRepository) {
         this.usuarioRepository = usuarioRepository;
         this.salonRepository = salonRepository;
         this.passwordEncoder = passwordEncoder;
+        this.servicioRepository = servicioRepository;
     }
 
     public UsuarioResponse crear(CrearUsuarioRequest request, UsuarioAutenticado actor) {
@@ -53,18 +56,28 @@ public class UsuarioService {
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
         usuario.setRol(request.getRol());
 
-        if (actor.rol() == RolUsuario.ADMINISTRADOR && request.getSalonId() != null) {
-            usuario.setSalon(salonRepository.findById(request.getSalonId())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado")));
-        } else if (actor.rol() == RolUsuario.ADMINISTRADOR) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El usuario debe pertenecer a un salón");
-        } else {
-            if (actor.salonId() == null) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado");
-            }
-            usuario.setSalon(salonRepository.findById(actor.salonId())
-                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado")));
+        if (request.getRol() == RolUsuario.ESTILISTA
+                && request.getServicioIds() != null
+                && !request.getServicioIds().isEmpty()) {
+
+            usuario.setServicios(
+                    servicioRepository.findAllById(
+                            request.getServicioIds()));
         }
+
+        if (actor.salonId() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Salón no encontrado");
+        }
+
+        usuario.setSalon(
+                salonRepository.findById(actor.salonId())
+                        .orElseThrow(() ->
+                                new ResponseStatusException(
+                                        HttpStatus.NOT_FOUND,
+                                        "Salón no encontrado")));
+
 
         try {
             return UsuarioMapper.toResponse(usuarioRepository.save(usuario));

@@ -5,17 +5,7 @@ import java.util.List;
 
 import com.devsenior.salon.servicios.model.Servicio;
 import com.devsenior.salon.salon.model.Salon;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 
 @Entity
@@ -41,18 +31,22 @@ public class Usuario {
     @JoinColumn(name = "salon_id")
     private Salon salon;
 
-    @OneToMany(mappedBy = "estilista")
-    private List<Servicio> serviciosPrestados = new ArrayList<>();
+    @ManyToMany
+    @JoinTable(
+            name = "estilista_servicios",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "servicio_id")
+    )
+    private List<Servicio> servicios = new ArrayList<>();
 
-
-    public Usuario(Long id, String nombre, String apellido, String email, String password, RolUsuario rol, List<Servicio> serviciosPrestados) {
+    public Usuario(Long id, String nombre, String apellido, String email, String password, RolUsuario rol, List<Servicio> servicios) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
         this.password = password;
         this.rol = rol;
-        this.serviciosPrestados = serviciosPrestados;
+        this.servicios = servicios;
     }
 
     public Usuario() {
@@ -112,12 +106,12 @@ public class Usuario {
     public Salon getSalon() { return salon; }
     public void setSalon(Salon salon) { this.salon = salon; }
 
-    public List<Servicio> getServiciosPrestados() {
-        return serviciosPrestados;
+    public List<Servicio> getServicios() {
+        return servicios;
     }
 
-    public void setServiciosPrestados(List<Servicio> serviciosPrestados) {
-        this.serviciosPrestados = serviciosPrestados;
+    public void setServicios(List<Servicio> servicios) {
+        this.servicios= servicios;
     }
 
 }

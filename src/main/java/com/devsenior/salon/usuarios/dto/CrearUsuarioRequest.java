@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Size;
 
 import com.devsenior.salon.usuarios.model.RolUsuario;
 
+import java.util.List;
+
 public class CrearUsuarioRequest {
 
     @NotBlank
@@ -23,7 +25,9 @@ public class CrearUsuarioRequest {
     @NotNull
     private RolUsuario rol;
 
-    private Long salonId;
+    public CrearUsuarioRequest(List<Long> servicioIds) {
+        this.servicioIds = servicioIds;
+    }
 
     public String getNombre() {
         return nombre;
@@ -57,8 +61,15 @@ public class CrearUsuarioRequest {
         this.rol = rol;
     }
 
-    public Long getSalonId() { return salonId; }
-    public void setSalonId(Long salonId) { this.salonId = salonId; }
+    private List<Long> servicioIds;
+
+    public List<Long> getServicioIds() {
+        return servicioIds;
+    }
+
+    public void setServicioIds(List<Long> servicioIds) {
+        this.servicioIds = servicioIds;
+    }
 }
 
 

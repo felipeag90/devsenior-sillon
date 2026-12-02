@@ -14,7 +14,6 @@ public class UsuarioMapper {
         response.setEmail(usuario.getEmail());
         response.setTelefono(usuario.getTelefono());
         response.setRol(usuario.getRol());
-        response.setNotificacionesActivas(Boolean.TRUE);
         return response;
     }
 }

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import com.devsenior.salon.servicios.repository.ServicioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -30,7 +31,7 @@ class UsuarioServiceTest {
     void setUp() {
         usuarioRepository = mock(UsuarioRepository.class);
         passwordEncoder = mock(PasswordEncoder.class);
-        usuarioService = new UsuarioService(usuarioRepository, mock(SalonRepository.class), passwordEncoder);
+        usuarioService = new UsuarioService (usuarioRepository, mock(SalonRepository.class), passwordEncoder, mock(ServicioRepository.class));
     }
 
     @Test
