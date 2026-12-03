@@ -1,5 +1,7 @@
 package com.devsenior.salon.pagos.service;
 import java.time.LocalDateTime;
+
+import com.devsenior.salon.salon.model.TipoPlan;
 import com.stripe.StripeClient;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.model.Event;
@@ -86,7 +88,6 @@ public class WebhookService {
                                 .orElseGet(Suscripcion::new);
 
                 suscripcion.setSalon(salon);
-
                 suscripcion.setEstado(
                         EstadoSuscripcion.ACTIVA);
 
@@ -101,6 +102,20 @@ public class WebhookService {
 
                 suscripcionRepository.save(
                         suscripcion);
+
+                salon.setPlan(TipoPlan.PRO);
+
+                salon.setCreditosIa(
+                        salon.getCreditosIa() + 300);
+
+                salonRepository.save(salon);
+
+                salon.setPlan(TipoPlan.PRO);
+
+                salon.setCreditosIa(
+                        salon.getCreditosIa() + 300);
+
+                salonRepository.save(salon);
             }
 
             // si compra creditos
@@ -113,5 +128,38 @@ public class WebhookService {
                 salonRepository.save(salon);
             }
         }
+
+    if ("customer.subscription.deleted".equals(event.getType())) {
+
+                StripeObject stripeObject =
+                        event.getDataObjectDeserializer()
+                                .getObject()
+                                .orElseThrow();
+
+                com.stripe.model.Subscription subscription =
+                        (com.stripe.model.Subscription) stripeObject;
+
+                String subscriptionId =
+                        subscription.getId();
+
+                Suscripcion suscripcion =
+                        suscripcionRepository
+                                .findByStripeSubscriptionId(
+                                        subscriptionId)
+                                .orElseThrow();
+
+                Salon salon =
+                        suscripcion.getSalon();
+
+                salon.setPlan(TipoPlan.GRATIS);
+
+                salonRepository.save(salon);
+
+                suscripcion.setEstado(
+                        EstadoSuscripcion.CANCELADA);
+
+                suscripcionRepository.save(
+                        suscripcion);
+            }
+        }
     }
-}
