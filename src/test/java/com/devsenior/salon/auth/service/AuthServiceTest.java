@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.ArgumentCaptor.forClass;
+import com.devsenior.salon.auth.dto.RegistroRequest;
 
 import java.time.LocalTime;
 import java.util.Optional;
@@ -56,14 +57,24 @@ class AuthServiceTest {
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(jwtService.issue(any(Usuario.class))).thenReturn("signed-jwt");
     }
-
     @Test
     void registraSalonYDueñoYDefaultsEnUnaOperacion() {
+
+        RegistroRequest request = new RegistroRequest();
+        request.setNombreSalon("Peluquería El Niño");
+        request.setNombreDueno("Felipe");
+        request.setApellidoDueno("Owner");
+        request.setEmail("felipe.owner@example.com");
+        request.setPassword("password123");
+
         var response = authService.registrar(request);
+
         var salonCaptor = forClass(Salon.class);
         var userCaptor = forClass(Usuario.class);
+
         verify(salonRepository).save(salonCaptor.capture());
         verify(usuarioRepository).save(userCaptor.capture());
+
         Salon salon = salonCaptor.getValue();
         Usuario owner = userCaptor.getValue();
 
@@ -72,9 +83,11 @@ class AuthServiceTest {
         assertEquals(LocalTime.of(8, 0), salon.getHoraApertura());
         assertEquals(LocalTime.of(19, 0), salon.getHoraCierre());
         assertEquals(30, salon.getIntervaloAgendaMinutos());
+
         assertEquals(RolUsuario.DUENO, owner.getRol());
         assertEquals("felipe.owner@example.com", owner.getEmail());
         assertEquals("bcrypt-hash", owner.getPassword());
+
         assertEquals("peluqueria-el-nino", response.salonSlug());
         assertEquals("signed-jwt", response.token());
     }
@@ -127,8 +140,8 @@ class AuthServiceTest {
     private RegistroSalonRequest registration() {
         RegistroSalonRequest request = new RegistroSalonRequest();
         request.setNombreSalon("Peluquería El Niño");
-        request.setNombreDueño("Felipe");
-        request.setApellidoDueño("Dueño");
+        request.setNombreDueno("Felipe");
+        request.setApellidoDueno("Dueno");
         request.setEmail("Felipe.Owner@Example.com");
         request.setPassword("StrongTestPass123!");
         return request;

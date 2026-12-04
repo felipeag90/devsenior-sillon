@@ -12,6 +12,13 @@ public class StripeConfig {
 
     @Bean
     public StripeClient stripeClient() {
-        return new StripeClient(secretKey);
+
+        System.out.println("STRIPE SDK API VERSION = " + com.stripe.Stripe.API_VERSION);
+
+        System.out.println("[" + secretKey + "]");
+        System.out.println("LEN=" + secretKey.length());
+
+        return new StripeClient(secretKey.trim());
     }
+
 }

@@ -90,7 +90,6 @@ class ServiciosServiceTest {
         CrearServicioRequest request = new CrearServicioRequest();
         request.setNombre("Corte de cabello");
         request.setDescripcion("Corte personalizado");
-        request.setSalonId(1L);
         request.setPrecio(2500);
         request.setDuracionMinutos(duration);
         return request;

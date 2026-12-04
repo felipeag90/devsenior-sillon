@@ -4,10 +4,11 @@ import com.devsenior.salon.pagos.dto.CheckoutResponse;
 import com.devsenior.salon.pagos.model.TipoCompra;
 import com.devsenior.salon.pagos.service.StripeService;
 import com.devsenior.salon.salon.model.Salon;
+import com.devsenior.salon.security.UsuarioAutenticado;
 import com.devsenior.salon.usuarios.model.Usuario;
 import com.devsenior.salon.usuarios.repository.UsuarioRepository;
 import com.stripe.exception.StripeException;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,11 +30,11 @@ public class PagoController {
 
     @PostMapping("/suscripcion")
     public CheckoutResponse suscripcion(
-            Authentication authentication)
+            @AuthenticationPrincipal UsuarioAutenticado actor)
             throws StripeException {
 
         Usuario usuario =
-                usuarioActual(authentication);
+                obtenerUsuario(actor);
 
         Salon salon =
                 usuario.getSalon();
@@ -48,11 +49,11 @@ public class PagoController {
 
     @PostMapping("/creditos")
     public CheckoutResponse creditos(
-            Authentication authentication)
+            @AuthenticationPrincipal UsuarioAutenticado actor)
             throws StripeException {
 
         Usuario usuario =
-                usuarioActual(authentication);
+                obtenerUsuario(actor);
 
         Salon salon =
                 usuario.getSalon();
@@ -65,16 +66,18 @@ public class PagoController {
         return new CheckoutResponse(url);
     }
 
-    private Usuario usuarioActual(
-            Authentication authentication) {
+    private Usuario obtenerUsuario(
+            UsuarioAutenticado actor) {
 
-        String email =
-                authentication.getName();
+        if (actor == null) {
+            throw new IllegalStateException(
+                    "Usuario no autenticado");
+        }
 
         return usuarioRepository
-                .findByEmailIgnoreCase(email)
+                .findById(actor.id())
                 .orElseThrow(() ->
-                        new RuntimeException(
+                        new IllegalStateException(
                                 "Usuario no encontrado"));
     }
 }

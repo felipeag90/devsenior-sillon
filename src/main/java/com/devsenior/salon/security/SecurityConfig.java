@@ -41,6 +41,15 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/salones")
                         .hasRole("ADMINISTRADOR")
 
+                        .requestMatchers(HttpMethod.POST, "/api/pagos/webhook")
+                        .permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/pagos/suscripcion",
+                                "/api/pagos/creditos")
+                        .hasRole("DUENO")
+
                         .anyRequest().authenticated())
 
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
