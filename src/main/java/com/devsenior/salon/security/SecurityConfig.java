@@ -1,6 +1,7 @@
 package com.devsenior.salon.security;
 
 import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,33 +17,62 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
-
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthFilter jwtAuthFilter) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtAuthFilter jwtAuthFilter) throws Exception {
+
         return http
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS))
+
                 .authorizeHttpRequests(auth -> auth
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR)
+                        .permitAll()
 
                         .requestMatchers(
+                                "/error",
                                 "/auth/registro",
                                 "/auth/login",
+                                "/api/auth/registro",
+                                "/api/auth/login",
+                                "/api/publico/**",
+                                "/swagger-ui.html",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**")
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/servicios")
-                        .hasAnyRole("DUENO", "ADMINISTRADOR")
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/pagos/webhook")
+                        .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/servicios")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/pagos/resultado")
+                        .permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/servicios")
+                        .hasAnyRole(
+                                "DUENO",
+                                "ADMINISTRADOR")
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/servicios")
                         .authenticated()
 
-                        .requestMatchers(HttpMethod.GET, "/salones")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/salones")
                         .hasRole("ADMINISTRADOR")
-
-                        .requestMatchers(HttpMethod.POST, "/api/pagos/webhook")
-                        .permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -55,9 +85,13 @@ public class SecurityConfig {
                                 "/api/citas/*/recordatorio")
                         .hasRole("DUENO")
 
-                        .anyRequest().authenticated())
+                        .anyRequest()
+                        .authenticated())
 
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(
+                        jwtAuthFilter,
+                        UsernamePasswordAuthenticationFilter.class)
+
                 .build();
     }
 
@@ -67,7 +101,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+    AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration)
+            throws Exception {
+
         return configuration.getAuthenticationManager();
     }
 }

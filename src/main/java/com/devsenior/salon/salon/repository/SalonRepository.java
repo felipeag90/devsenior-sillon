@@ -1,5 +1,7 @@
 package com.devsenior.salon.salon.repository;
 
+import java.util.Optional;
+
 import com.devsenior.salon.salon.model.Salon;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +13,8 @@ public interface SalonRepository
         extends JpaRepository<Salon, Long> {
 
     boolean existsBySlug(String slug);
+
+    Optional<Salon> findBySlug(String slug);
 
     @Modifying(
             flushAutomatically = true,
