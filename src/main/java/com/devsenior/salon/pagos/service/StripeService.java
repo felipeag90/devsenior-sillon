@@ -41,7 +41,7 @@ public class StripeService {
             TipoCompra tipoCompra)
             throws StripeException {
 
-        if (tipoCompra == TipoCompra.SUSCRIPCION_PREMIUM) {
+        if (tipoCompra == TipoCompra.SUSCRIPCION_PRO) {
 
             suscripcionRepository
                     .findBySalonId(salon.getId())
@@ -53,12 +53,12 @@ public class StripeService {
         }
 
         String priceId =
-                tipoCompra == TipoCompra.SUSCRIPCION_PREMIUM
+                tipoCompra == TipoCompra.SUSCRIPCION_PRO
                         ? pricePremium
                         : priceCreditos;
 
         SessionCreateParams.Mode modo =
-                tipoCompra == TipoCompra.SUSCRIPCION_PREMIUM
+                tipoCompra == TipoCompra.SUSCRIPCION_PRO
                         ? SessionCreateParams.Mode.SUBSCRIPTION
                         : SessionCreateParams.Mode.PAYMENT;
 

@@ -3,7 +3,7 @@ package com.devsenior.salon.pagos.model;
 
 public enum TipoCompra {
 
-    SUSCRIPCION_PREMIUM,
+    SUSCRIPCION_PRO,
 
     PAQUETE_CREDITOS
 }

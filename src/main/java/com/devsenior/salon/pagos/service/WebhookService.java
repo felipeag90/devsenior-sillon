@@ -163,7 +163,7 @@ public class WebhookService {
                                                 + salonId));
 
         if (tipoCompra
-                == TipoCompra.SUSCRIPCION_PREMIUM) {
+                == TipoCompra.SUSCRIPCION_PRO) {
 
             String customerId =
                     textoONull(

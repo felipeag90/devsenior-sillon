@@ -66,7 +66,6 @@ class CitaServiceTest {
                 usuarioRepository,
                 servicioRepository,
                 clienteRepository);
-
         salon = new Salon();
         salon.setId(1L);
         salon.setHoraApertura(LocalTime.of(9, 0));
@@ -86,12 +85,13 @@ class CitaServiceTest {
         servicio.setId(4L);
         servicio.setSalon(salon);
         servicio.setDuracionMinutos(45);
-        servicio.setPrecio(3550);
+        servicio.setPrecio(35000);
 
-        when(salonRepository.findById(1L)).thenReturn(Optional.of(salon));
-        when(clienteRepository.findBySalonIdAndTelefono(
-                1L,
-                "+15551234567"))
+        estilista.setServicios(List.of(servicio));
+
+        when(salonRepository.findById(1L))
+                .thenReturn(Optional.of(salon));
+        when(clienteRepository.findBySalonIdAndTelefono(1L, "+15551234567"))
                 .thenReturn(Optional.of(cliente));
         when(clienteRepository.save(any(Cliente.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(usuarioRepository.findByIdForUpdate(3L)).thenReturn(Optional.of(estilista));
@@ -107,7 +107,7 @@ class CitaServiceTest {
         Cita cita = citaService.crearEnLinea(requestAt(LocalTime.of(10, 0)));
 
         assertEquals(LocalTime.of(10, 45), cita.getHoraFin());
-        assertEquals(0, new BigDecimal("35.50").compareTo(cita.getPrecioAcordado()));
+        assertEquals(0, new BigDecimal("35000.00").compareTo(cita.getPrecioAcordado()));
         assertEquals(EstadoCita.PENDIENTE, cita.getEstado());
         assertEquals(OrigenCita.EN_LINEA, cita.getOrigen());
         verify(citaRepository).save(cita);

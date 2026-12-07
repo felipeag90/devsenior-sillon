@@ -42,7 +42,7 @@ public class PagoController {
         String url =
                 stripeService.crearCheckout(
                         salon,
-                        TipoCompra.SUSCRIPCION_PREMIUM);
+                        TipoCompra.SUSCRIPCION_PRO);
 
         return new CheckoutResponse(url);
     }
