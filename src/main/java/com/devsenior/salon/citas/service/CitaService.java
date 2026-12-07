@@ -27,6 +27,14 @@ import com.devsenior.salon.usuarios.repository.UsuarioRepository;
 import com.devsenior.salon.clientes.model.Cliente;
 import com.devsenior.salon.clientes.repository.ClienteRepository;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.stream.Collectors;
+
+import com.devsenior.salon.citas.dto.DatosRecordatorioCita;
+
 @Service
 public class CitaService {
 
@@ -307,6 +315,176 @@ public class CitaService {
         throw new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
                 "No autorizado");
+    }
+
+    @Transactional(readOnly = true)
+    public DatosRecordatorioCita prepararDatosRecordatorio(
+            Long citaId,
+            UsuarioAutenticado actor) {
+
+        if (actor == null
+                || actor.salonId() == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Usuario no autenticado");
+        }
+
+        if (actor.rol() != RolUsuario.DUENO) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Solo el dueño puede generar recordatorios");
+        }
+
+        Cita cita =
+                citaRepository
+                        .buscarParaRecordatorio(
+                                citaId,
+                                actor.salonId())
+                        .orElseThrow(() ->
+                                new ResponseStatusException(
+                                        HttpStatus.NOT_FOUND,
+                                        "Cita no encontrada"));
+
+        if (cita.getEstado() != EstadoCita.PENDIENTE
+                && cita.getEstado() != EstadoCita.CONFIRMADA) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Solo se generan recordatorios para citas "
+                            + "PENDIENTE o CONFIRMADA");
+        }
+
+        if (cita.getDetalles() == null
+                || cita.getDetalles().isEmpty()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "La cita no tiene servicios asociados");
+        }
+
+        String nombreCliente =
+                formarNombreCompleto(
+                        cita.getCliente().getNombre(),
+                        cita.getCliente().getApellido());
+
+        String nombreEstilista =
+                formarNombreCompleto(
+                        cita.getEstilista().getNombre(),
+                        cita.getEstilista().getApellido());
+
+        String servicios =
+                cita.getDetalles()
+                        .stream()
+                        .map(DetalleCita::getServicio)
+                        .map(servicio ->
+                                "Servicio: "
+                                        + servicio.getNombre()
+                                        + " ("
+                                        + servicio.getDuracionMinutos()
+                                        + " minutos)")
+                        .collect(
+                                Collectors.joining("\n"));
+
+        Locale colombia =
+                Locale.forLanguageTag("es-CO");
+
+        DateTimeFormatter formatoFecha =
+                DateTimeFormatter.ofPattern(
+                        "EEEE d 'de' MMMM",
+                        colombia);
+
+        DateTimeFormatter formatoHora =
+                DateTimeFormatter.ofPattern(
+                        "h:mm a",
+                        colombia);
+
+        String fecha =
+                cita.getFecha()
+                        .format(formatoFecha);
+
+        String hora =
+                normalizarEspaciosHora(
+                        cita.getHoraInicio()
+                                .format(formatoHora)
+                                .toLowerCase(colombia));
+
+        String valor =
+                formatearPesos(
+                        cita.getPrecioAcordado());
+
+        String direccion =
+                cita.getSalon().getDireccion()
+                        + ", "
+                        + cita.getSalon().getCiudad();
+
+        String datos =
+                servicios
+                        + "\nEstilista: "
+                        + nombreEstilista
+                        + "\nFecha: "
+                        + fecha
+                        + "\nHora: "
+                        + hora
+                        + "\nValor: "
+                        + valor
+                        + "\nDirección: "
+                        + direccion;
+
+        return new DatosRecordatorioCita(
+                cita.getId(),
+                cita.getSalon().getId(),
+                cita.getSalon().getNombre(),
+                nombreCliente,
+                cita.getCliente().getTelefono(),
+                datos);
+    }
+
+    private String formarNombreCompleto(
+            String nombre,
+            String apellido) {
+
+        if (apellido == null
+                || apellido.isBlank()) {
+
+            return nombre;
+        }
+
+        return nombre
+                + " "
+                + apellido;
+    }
+
+    private String normalizarEspaciosHora(
+            String hora) {
+
+        return hora
+                .replace('\u00A0', ' ')
+                .replace('\u202F', ' ')
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
+    private String formatearPesos(
+            BigDecimal valor) {
+
+        DecimalFormatSymbols simbolos =
+                new DecimalFormatSymbols(
+                        Locale.forLanguageTag("es-CO"));
+
+        simbolos.setGroupingSeparator('.');
+
+        DecimalFormat formato =
+                new DecimalFormat(
+                        "#,##0",
+                        simbolos);
+
+        formato.setGroupingUsed(true);
+        formato.setMaximumFractionDigits(0);
+
+        return "$"
+                + formato.format(valor);
     }
 
     private boolean sameShop(Long salonId1, Long salonId2) {

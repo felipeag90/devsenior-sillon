@@ -46,6 +46,12 @@ public class Salon {
     @Column(nullable = false)
     private LocalTime horaCierre = LocalTime.of(19, 0);
 
+    @Column(nullable = false, length = 60)
+    private String ciudad;
+
+    @Column(nullable = false, length = 150)
+    private String direccion;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getNombre() { return nombre; }
@@ -60,6 +66,11 @@ public class Salon {
     public void setHoraApertura(LocalTime horaApertura) { this.horaApertura = horaApertura; }
     public LocalTime getHoraCierre() { return horaCierre; }
     public void setHoraCierre(LocalTime horaCierre) { this.horaCierre = horaCierre; }
+    public String getCiudad() { return ciudad; }
+    public void setCiudad(String ciudad) { this.ciudad = ciudad; }
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
+
     public TipoPlan getPlan() {return plan;} public void setPlan(TipoPlan plan) {this.plan = plan;}
     @PrePersist
     @PreUpdate

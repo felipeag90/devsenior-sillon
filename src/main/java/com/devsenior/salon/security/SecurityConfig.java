@@ -50,6 +50,11 @@ public class SecurityConfig {
                                 "/api/pagos/creditos")
                         .hasRole("DUENO")
 
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/citas/*/recordatorio")
+                        .hasRole("DUENO")
+
                         .anyRequest().authenticated())
 
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
