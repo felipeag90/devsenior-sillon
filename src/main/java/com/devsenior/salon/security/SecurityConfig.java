@@ -62,7 +62,7 @@ public class SecurityConfig {
                                 "/api/servicios")
                         .hasAnyRole(
                                 "DUENO",
-                                "ADMINISTRADOR")
+                                "ADMIN")
 
                         .requestMatchers(
                                 HttpMethod.GET,
@@ -70,9 +70,8 @@ public class SecurityConfig {
                         .authenticated()
 
                         .requestMatchers(
-                                HttpMethod.GET,
-                                "/salones")
-                        .hasRole("ADMINISTRADOR")
+                                "/api/admin/**")
+                        .hasRole("ADMIN")
 
                         .requestMatchers(
                                 HttpMethod.POST,

@@ -62,4 +62,9 @@ public interface CitaRepository
     Optional<Cita> buscarParaRecordatorio(
             @Param("citaId") Long citaId,
             @Param("salonId") Long salonId);
+
+    List<Cita> findAllByEstilistaIdAndFechaAndEstadoIn(
+            Long estilistaId,
+            LocalDate fecha,
+            List<EstadoCita> estados);
 }

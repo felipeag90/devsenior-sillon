@@ -11,9 +11,14 @@ import com.devsenior.salon.chat.dto.ChatResponse;
 import com.devsenior.salon.chat.service.ChatService;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/publico/salones/{slug}")
+@Tag(
+        name = "0 Público",
+        description = "Catálogo, disponibilidad, reservas y chatbot público"
+)
 public class ChatController {
 
     private final ChatService chatService;

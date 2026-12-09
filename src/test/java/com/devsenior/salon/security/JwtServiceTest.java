@@ -35,7 +35,7 @@ class JwtServiceTest {
         Usuario usuario = new Usuario();
         usuario.setId(10L);
         usuario.setEmail("admin@example.com");
-        usuario.setRol(RolUsuario.ADMINISTRADOR);
+        usuario.setRol(RolUsuario.ADMIN);
         String[] parts = jwtService.issue(usuario).split("\\.");
         parts[1] = (parts[1].startsWith("A") ? "B" : "A") + parts[1].substring(1);
 

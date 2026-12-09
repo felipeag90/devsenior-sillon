@@ -32,6 +32,12 @@ public class CrearCitaRequest {
     @NotNull
     private LocalTime horaInicio;
 
+    @jakarta.validation.constraints.Size(
+            max = 300,
+            message = "La nota no puede superar 300 caracteres"
+    )
+    private String nota;
+
     public Long getSalonId() { return salonId; }
     public void setSalonId(Long salonId) { this.salonId = salonId; }
     public String getClienteTelefono() { return clienteTelefono; }
@@ -48,4 +54,6 @@ public class CrearCitaRequest {
     public void setFecha(LocalDate fecha) { this.fecha = fecha; }
     public LocalTime getHoraInicio() { return horaInicio; }
     public void setHoraInicio(LocalTime horaInicio) { this.horaInicio = horaInicio; }
+    public String getNota() { return nota; }
+    public void setNota(String nota) { this.nota = nota; }
 }

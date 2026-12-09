@@ -33,6 +33,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+import com.devsenior.salon.publico.dto.ReservaPublicaRequest;
 import com.devsenior.salon.citas.dto.DatosRecordatorioCita;
 
 @Service
@@ -65,6 +66,53 @@ public class CitaService {
         return crear(request, OrigenCita.EN_LINEA);
     }
 
+    @Transactional
+    public Cita crearReservaPublica(
+            String slug,
+            ReservaPublicaRequest request) {
+
+        var salon =
+                salonRepository
+                        .findBySlug(slug)
+                        .orElseThrow(() ->
+                                new ResponseStatusException(
+                                        HttpStatus.NOT_FOUND,
+                                        "Salón no encontrado"));
+
+        CrearCitaRequest citaRequest =
+                new CrearCitaRequest();
+
+        citaRequest.setSalonId(
+                salon.getId());
+
+        citaRequest.setClienteNombre(
+                request.getClienteNombre());
+
+        citaRequest.setClienteTelefono(
+                request.getClienteTelefono());
+
+        citaRequest.setEstilistaId(
+                request.getEstilistaId());
+
+        citaRequest.setServicioIds(
+                List.of(
+                        request.getServicioId()));
+
+        citaRequest.setFecha(
+                request.getInicio().toLocalDate());
+
+        citaRequest.setHoraInicio(
+                request.getInicio().toLocalTime());
+
+        citaRequest.setNota(
+                request.getNota());
+
+        return crearEnSalon(
+                salon,
+                citaRequest,
+                OrigenCita.EN_LINEA);
+    }
+
     private Cita crear(CrearCitaRequest request, OrigenCita origen) {
         var salon = salonRepository.findById(request.getSalonId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado"));
@@ -76,17 +124,17 @@ public class CitaService {
         boolean personalDelSalon = actor.rol() == RolUsuario.DUENO
                 || actor.rol() == RolUsuario.ESTILISTA
                 || actor.rol() == RolUsuario.BARBERO;
-        if (!personalDelSalon && actor.rol() != RolUsuario.ADMINISTRADOR) {
+        if (!personalDelSalon && actor.rol() != RolUsuario.ADMIN) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puedes crear citas desde el salón");
         }
-        if (actor.rol() == RolUsuario.ADMINISTRADOR && request.getSalonId() == null) {
+        if (actor.rol() == RolUsuario.ADMIN && request.getSalonId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Debes indicar el salón");
         }
-        if (actor.rol() != RolUsuario.ADMINISTRADOR
+        if (actor.rol() != RolUsuario.ADMIN
                 && (actor.salonId() == null || !actor.salonId().equals(request.getSalonId()))) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado");
         }
-        Long salonId = actor.rol() == RolUsuario.ADMINISTRADOR ? request.getSalonId() : actor.salonId();
+        Long salonId = actor.rol() == RolUsuario.ADMIN ? request.getSalonId() : actor.salonId();
         var salon = salonRepository.findById(salonId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Salón no encontrado"));
         return crearEnSalon(salon, request, OrigenCita.SALON);
@@ -171,8 +219,13 @@ public class CitaService {
         }
         if (request.getFecha().isBefore(LocalDate.now()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se pueden reservar citas en fechas pasadas");
-        if (request.getFecha().getDayOfWeek() == DayOfWeek.SUNDAY)
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El salón está cerrado los domingos");
+        if (request.getFecha().getDayOfWeek() == DayOfWeek.SUNDAY
+                && !Boolean.TRUE.equals(salon.getAbreDomingos())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "El salón está cerrado los domingos");
+        }
         if (request.getFecha().isEqual(LocalDate.now()) && !request.getHoraInicio().isAfter(LocalTime.now()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se pueden reservar horarios pasados");
 
@@ -212,6 +265,7 @@ public class CitaService {
                 BigDecimal.valueOf(precioTotal)
                         .setScale(2, RoundingMode.HALF_UP));
         cita.setOrigen(origen);
+        cita.setNota(request.getNota());
         cita.setEstado(origen == OrigenCita.SALON
                 ? EstadoCita.CONFIRMADA : EstadoCita.PENDIENTE);
 
@@ -296,8 +350,6 @@ public class CitaService {
     }
 
     public List<Cita> listar(UsuarioAutenticado actor) {
-        System.out.println("ACTOR = " + actor);
-
 
         if (actor.rol() == RolUsuario.DUENO) {
 

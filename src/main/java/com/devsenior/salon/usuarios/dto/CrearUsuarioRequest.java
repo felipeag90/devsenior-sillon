@@ -1,13 +1,13 @@
 package com.devsenior.salon.usuarios.dto;
 
+import java.util.List;
+
+import com.devsenior.salon.usuarios.model.RolUsuario;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-
-import com.devsenior.salon.usuarios.model.RolUsuario;
-
-import java.util.List;
 
 public class CrearUsuarioRequest {
 
@@ -19,13 +19,23 @@ public class CrearUsuarioRequest {
     private String email;
 
     @NotBlank
-    @Size(min = 8, message = "La contraseña debe tener mínimo 8 caracteres")
+    @Size(
+            min = 8,
+            message = "La contraseña debe tener mínimo 8 caracteres"
+    )
     private String password;
 
     @NotNull
     private RolUsuario rol;
 
-    public CrearUsuarioRequest(List<Long> servicioIds) {
+    private List<Long> servicioIds;
+
+    public CrearUsuarioRequest() {
+    }
+
+    public CrearUsuarioRequest(
+            List<Long> servicioIds) {
+
         this.servicioIds = servicioIds;
     }
 
@@ -33,7 +43,9 @@ public class CrearUsuarioRequest {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
+    public void setNombre(
+            String nombre) {
+
         this.nombre = nombre;
     }
 
@@ -41,7 +53,9 @@ public class CrearUsuarioRequest {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(
+            String email) {
+
         this.email = email;
     }
 
@@ -49,7 +63,9 @@ public class CrearUsuarioRequest {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(
+            String password) {
+
         this.password = password;
     }
 
@@ -57,19 +73,19 @@ public class CrearUsuarioRequest {
         return rol;
     }
 
-    public void setRol(RolUsuario rol) {
+    public void setRol(
+            RolUsuario rol) {
+
         this.rol = rol;
     }
-
-    private List<Long> servicioIds;
 
     public List<Long> getServicioIds() {
         return servicioIds;
     }
 
-    public void setServicioIds(List<Long> servicioIds) {
+    public void setServicioIds(
+            List<Long> servicioIds) {
+
         this.servicioIds = servicioIds;
     }
 }
-
-

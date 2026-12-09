@@ -45,7 +45,7 @@ Sillón debe permitir:
 - Generar borradores de recordatorios mediante IA.
 - Responder preguntas mediante el chatbot público.
 - Escalar conversaciones a una persona.
-- Permitir al administrador consultar todos los salones.
+- Permitir al ADMIN consultar todos los salones.
 - Documentar la API con Swagger.
 - Probar la aplicación con JUnit, Mockito y Postman.
 - Desplegar la aplicación con Docker, Render y Supabase.

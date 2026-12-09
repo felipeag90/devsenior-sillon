@@ -27,6 +27,10 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     private RolUsuario rol;
 
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+
     @ManyToOne
     @JoinColumn(name = "salon_id")
     private Salon salon;
@@ -112,6 +116,16 @@ public class Usuario {
 
     public void setServicios(List<Servicio> servicios) {
         this.servicios= servicios;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(
+            Boolean activo) {
+
+        this.activo = activo;
     }
 
 }

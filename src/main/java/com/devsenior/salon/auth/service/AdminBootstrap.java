@@ -17,50 +17,113 @@ import com.devsenior.salon.usuarios.repository.UsuarioRepository;
 
 @Component
 public class AdminBootstrap implements ApplicationRunner {
-    private static final Logger logger = LoggerFactory.getLogger(AdminBootstrap.class);
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(
+                    AdminBootstrap.class);
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final String adminEmail;
     private final String adminPassword;
 
-    public AdminBootstrap(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder,
-                          @Value("${ADMIN_EMAIL:felipe@devsenior.com}") String adminEmail,
-                          @Value("${ADMIN_PASSWORD:}") String adminPassword) {
-        this.usuarioRepository = usuarioRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.adminEmail = adminEmail.trim().toLowerCase(Locale.ROOT);
-        this.adminPassword = adminPassword;
+    public AdminBootstrap(
+            UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder,
+            @Value("${ADMIN_EMAIL:felipe@devsenior.com}")
+            String adminEmail,
+            @Value("${ADMIN_PASSWORD:}")
+            String adminPassword) {
+
+        this.usuarioRepository =
+                usuarioRepository;
+
+        this.passwordEncoder =
+                passwordEncoder;
+
+        this.adminEmail =
+                adminEmail
+                        .trim()
+                        .toLowerCase(Locale.ROOT);
+
+        this.adminPassword =
+                adminPassword;
     }
 
     @Override
     @Transactional
-    public void run(ApplicationArguments args) {
+    public void run(
+            ApplicationArguments args) {
+
         if (adminPassword.isBlank()) {
-            logger.warn("ADMIN_PASSWORD no está configurada; no se creó ni modificó la cuenta administradora.");
+
+            logger.warn(
+                    "ADMIN_PASSWORD no está configurada; "
+                            + "no se creó ni modificó "
+                            + "la cuenta administradora");
+
             return;
         }
+
         if (adminPassword.length() < 12) {
-            throw new IllegalStateException("ADMIN_PASSWORD debe tener al menos 12 caracteres");
+
+            throw new IllegalStateException(
+                    "ADMIN_PASSWORD debe tener "
+                            + "al menos 12 caracteres");
         }
-        var existing = usuarioRepository.findByEmailIgnoreCase(adminEmail);
-        if (existing.isPresent()) {
-            if (existing.get().getRol() != RolUsuario.ADMINISTRADOR) {
-                throw new IllegalStateException("ADMIN_EMAIL ya existe con un rol que no es ADMINISTRADOR");
+
+        var usuarioExistente =
+                usuarioRepository
+                        .findByEmailIgnoreCase(
+                                adminEmail);
+
+        if (usuarioExistente.isPresent()) {
+
+            Usuario admin =
+                    usuarioExistente.get();
+
+            if (admin.getRol()
+                    != RolUsuario.ADMIN) {
+
+                throw new IllegalStateException(
+                        "ADMIN_EMAIL ya existe con "
+                                + "un rol que no es ADMIN");
             }
+
             return;
         }
-        if (usuarioRepository.existsByRol(RolUsuario.ADMINISTRADOR)) {
+
+        if (usuarioRepository
+                .existsByRol(
+                        RolUsuario.ADMIN)) {
+
             throw new IllegalStateException(
-                    "Ya existe otro administrador; configura ADMIN_EMAIL con la cuenta administradora existente");
+                    "Ya existe otro ADMIN; configura "
+                            + "ADMIN_EMAIL con la cuenta "
+                            + "administradora existente");
         }
+
         Usuario admin = new Usuario();
+
         admin.setNombre("Felipe");
-        admin.setApellido("Administrador");
+        admin.setApellido("ADMIN");
         admin.setEmail(adminEmail);
-        admin.setPassword(passwordEncoder.encode(adminPassword));
-        admin.setRol(RolUsuario.ADMINISTRADOR);
+
+        admin.setPassword(
+                passwordEncoder.encode(
+                        adminPassword));
+
+        admin.setRol(
+                RolUsuario.ADMIN);
+
+        admin.setActivo(true);
+        admin.setSalon(null);
+
         usuarioRepository.save(admin);
-        logger.info("Cuenta administradora inicial creada para {}", adminEmail);
+
+        logger.info(
+                "Cuenta administradora inicial "
+                        + "creada para {}",
+                adminEmail);
     }
 }

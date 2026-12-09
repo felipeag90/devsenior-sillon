@@ -57,7 +57,7 @@ public class AuthService {
         if (email.equals(adminEmail)) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Ese correo está reservado para la cuenta administradora");
+                    "Ese correo está reservado para la cuenta ADMINa");
         }
 
         if (usuarioRepository.existsByEmailIgnoreCase(email)) {
